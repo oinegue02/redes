@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infraestrutura de Redes - Eugênio Pereira da Silva</title>
+    <style>
+        :root {
+            --primary: #1a2a6c;
+            --secondary: #2a5298;
+            --accent: #f39c12;
+            --bg: #f8f9fa;
+            --text: #2c3e50;
+            --white: #ffffff;
+            --danger: #c0392b;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--text); background-color: var(--bg); margin: 0; padding: 0; }
+        
+        header { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+            color: white; 
+            padding: 40px 20px; 
+            text-align: center; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .author-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        
+        .diagram { 
+            background: #1e1e1e; 
+            color: #4ade80; 
+            padding: 25px; 
+            border-radius: 8px; 
+            font-family: 'Courier New', Courier, monospace; 
+            white-space: pre; 
+            overflow-x: auto; 
+            margin-bottom: 40px; 
+            border-left: 5px solid var(--accent);
+        }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        
+        .card { 
+            background: var(--white); 
+            padding: 25px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+            border-top: 5px solid var(--secondary);
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        
+        .card h2 { margin-top: 0; color: var(--primary); font-size: 1.25em; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        
+        .tag { font-size: 0.7em; font-weight: bold; color: var(--secondary); text-transform: uppercase; display: block; margin-bottom: 5px; }
+        
+        .use-case { background: #fff9e6; padding: 12px; border-radius: 6px; border-left: 4px solid var(--accent); margin-top: 15px; font-size: 0.9em; }
+        
+        .table-section { background: var(--white); padding: 30px; border-radius: 10px; margin-top: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow-x: auto; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; font-size: 0.95em; }
+        th { background-color: var(--primary); color: white; }
+        tr:hover { background-color: #f1f4f9; }
+        
+        .obsolete { border-top-color: var(--danger); }
+        .danger-text { color: var(--danger); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Guia de Dispositivos de Rede</h1>
+    <div class="author-tag">Por Eugênio Pereira da Silva</div>
+</header>
+
+<div class="container">
+    
+    <h2>Hierarquia de Conexão (Diagrama)</h2>
+    <div class="diagram">
+[ NUVEM / INTERNET ] 
+
+         |
+    [ MODEM ] <--- Conversão de sinal
+         |
+    [ FIREWALL / GATEWAY ] <--- Segurança e saída
+
+         |
+    [ ROTEADOR PRINCIPAL ]
+      /      |      \
+ (Wi-Fi) [ SWITCH ] [ BRIDGE ] ---> [ Rede B ]
+   /         |          \
+[REPETIDOR] [PLACA REDE] [ACCESS POINT]
+                (PC)       (Wi-Fi Estável)
+    </div>
+
+    <div class="grid">
+        <!-- 1. PLACA DE REDE -->
+        <article class="card">
+            <span class="tag">Interface Física</span>
+            <h2>1. Placa de Rede (NIC)</h2>
+            <p>O componente (interno ou USB) que dá vida à conexão no dispositivo final.</p>
+            <div class="use-case"><strong>Quando usar:</strong> Essencial em qualquer aparelho (PC, TV, Impressora) para entrar na rede.</div>
+        </article>
+
+        <!-- 2. MODEM -->
+        <article class="card">
+            <span class="tag">Link Externo</span>
+            <h2>2. Modem</h2>
+            <p>Modula e demodula sinais. Transforma a fibra/cabo da operadora em dados digitais.</p>
+            <div class="use-case"><strong>Quando usar:</strong> Para receber o sinal de internet contratado do seu provedor.</div>
+        </article>
+
+        <!-- 3. ROTEADOR -->
+        <article class="card">
+            <span class="tag">Cérebro da LAN</span>
+            <h2>3. Roteador</h2>
+            <p>Interliga redes diferentes e distribui endereços IP para os aparelhos locais.</p>
+            <div class="use-case"><strong>Quando usar:</strong> Para criar uma rede Wi-Fi e gerenciar múltiplos usuários simultâneos.</div>
+        </article>
+
+        <!-- 4. SWITCH -->
+        <article class="card">
+            <span class="tag">Expansão de Portas</span>
+            <h2>4. Switch</h2>
+            <p>Conecta vários dispositivos via cabo com inteligência, sem perda de performance.</p>
+            <div class="use-case"><strong>Quando usar:</strong> Quando as portas do roteador acabam e você quer máxima velocidade cabeada.</div>
+        </article>
+
+        <!-- 5. REPETIDOR -->
+        <article class="card">
+            <span class="tag">Alcance Prático</span>
+            <h2>5. Repetidor</h2>
+            <p>Amplifica o sinal Wi-Fi existente sem precisar de cabos novos.</p>
+            <div class="use-case"><strong>Quando usar:</strong> Para eliminar "pontos cegos" de Wi-Fi em residências pequenas/médias.</div>
+        </article>
+
+        <!-- 6. ACCESS POINT -->
+        <article class="card">
+            <span class="tag">Alcance Estável</span>
+            <h2>6. Access Point</h2>
+            <p>Emite sinal Wi-Fi de alta qualidade recebendo os dados via cabo de rede.</p>
+            <div class="use-case"><strong>Quando usar:</strong> Em empresas ou casas grandes para ter Wi-Fi rápido em todos os andares.</div>
+        </article>
+
+        <!-- 7. BRIDGE -->
+        <article class="card">
+            <span class="tag">Ponte Digital</span>
+            <h2>7. Bridge</h2>
+            <p>Dispositivo que une dois segmentos de rede para trabalharem como se fossem um só.</p>
+            <div class="use-case"><strong>Quando usar:</strong> Para interligar duas LANs separadas fisicamente de forma transparente.</div>
+        </article>
+
+        <!-- 8. GATEWAY -->
+        <article class="card">
+            <span class="tag">Ponto de Saída</span>
+            <h2>8. Gateway</h2>
+            <p>O nó de rede que serve de portal para a comunicação entre redes de tipos diferentes.</p>
+            <div class="use-case"><strong>Quando usar:</strong> Configurado no roteador para que os dispositivos locais saibam como chegar na Internet.</div>
+        </article>
+
+        <!-- 9. HUB -->
+        <article class="card obsolete">
+            <span class="tag" style="color:var(--danger)">Legado</span>
+            <h2>9. Hub</h2>
+            <p>Concentrador "burro" que espalha dados para todos, gerando colisões de pacotes.</p>
+            <div class="use-case"><span class="danger-text">Substituído:</span> Use um Switch. O Hub só é usado hoje para fins educacionais ou sniffing.</div>
+        </article>
+    </div>
+
+    <section class="table-section">
+        <h2>Tabela de Resumo Completa (9 Itens)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Equipamento</th>
+                    <th>Função Principal</th>
+                    <th>Melhor Aplicação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Placa de Rede</strong></td><td>Interface física do host</td><td>Conectar o computador ao cabo ou Wi-Fi.</td></tr>
+                <tr><td><strong>Modem</strong></td><td>Conversão de sinal WAN</td><td>Trazer o sinal da operadora para dentro.</td></tr>
+                <tr><td><strong>Roteador</strong></td><td>Gerenciamento de rotas</td><td>Distribuir internet e IPs na casa/empresa.</td></tr>
+                <tr><td><strong>Switch</strong></td><td>Comutação de pacotes</td><td>Ligar vários PCs via cabo sem lentidão.</td></tr>
+                <tr><td><strong>Repetidor</strong></td><td>Extensão wireless simples</td><td>Levar Wi-Fi a um quarto distante sem fios.</td></tr>
+                <tr><td><strong>Access Point</strong></td><td>Extensão wireless estável</td><td>Wi-Fi de alta performance em áreas amplas.</td></tr>
+                <tr><td><strong>Bridge</strong></td><td>Enlace entre segmentos</td><td>Unir duas redes em uma infraestrutura única.</td></tr>
+                <tr><td><strong>Gateway</strong></td><td>Tradução de protocolos</td><td>Fazer a ponte entre rede interna e externa.</td></tr>
+                <tr><td><strong>Hub</strong></td><td>Distribuição básica</td><td>Obsoleto - Evitar o uso em redes modernas.</td></tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+
+</body>
+</html>
